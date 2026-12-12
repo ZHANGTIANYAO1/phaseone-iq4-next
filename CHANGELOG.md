@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 · Menu session ownership
+
+- Check the key value just before dispatch and keep UI delivery independent of network acknowledgement.
+- Test identity changes during held keys and deferred notifications in [two host fixtures](docs/MENU_SESSION.md).
+
 ## 2026-12-13 · Refresh after release
 
 - Add a [host test](docs/MENU_TURN.md) for matching each press to its release, retrying a busy refresh and rejecting stale input.

@@ -28,6 +28,15 @@ iq4_check(check_eye ${AF}/eye_pick.c)
 
 set(MENU_INPUT ${AF}/menu_release_order)
 
+foreach(test IN ITEMS check_menu_session check_menu_session_identity)
+  iq4_check(${test} ${MENU_INPUT}/key_turn.c ${AF}/menu41_owner/owner.c ${AF}/menu42_input/input.c)
+  if(MSVC)
+    target_compile_options(${test} PRIVATE /UNDEBUG)
+  else()
+    target_compile_options(${test} PRIVATE -UNDEBUG)
+  endif()
+endforeach()
+
 # Each host fixture links its own UI client with the shared key interpreter.
 set(MENU_TURN ${AF}/menu40_idle)
 iq4_check(check_menu_turn ${MENU_INPUT}/key_turn.c ${MENU_TURN}/client.c)
