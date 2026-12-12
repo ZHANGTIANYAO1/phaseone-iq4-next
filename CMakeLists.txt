@@ -46,6 +46,28 @@ else()
   message(STATUS "Skipping check_menu_ui45 (requires 64-bit pointers and __typeof__)")
 endif()
 
+if(UNIX AND CMAKE_SIZEOF_VOID_P EQUAL 8 AND IQ4_HAS_TYPEOF)
+  foreach(test IN ITEMS check_guard45 check_guard45_reopen)
+    add_executable(${test}
+      ${AF}/menu45_settings/nr45.c ${AF}/menu45_settings/tile45.c
+      src/iq4-menu-dec12/nr_store.c)
+    target_include_directories(${test} PRIVATE ${AF}/menu45_settings)
+    target_compile_definitions(${test} PRIVATE FP_FILE_TESTING)
+    target_compile_options(${test} PRIVATE -UNDEBUG)
+    if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+      target_compile_options(${test} PRIVATE -Wall -Wextra -fno-fast-math -ffp-contract=off)
+    endif()
+    add_test(NAME ${test} COMMAND "${CMAKE_COMMAND}"
+      "-DTEST_PROGRAM=$<TARGET_FILE:${test}>"
+      -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/guard45_fixture.cmake")
+  endforeach()
+  # check.c includes the kernel directly to simulate a mid-tile revocation.
+  target_sources(check_guard45 PRIVATE ${AF}/guard45_test/check.c)
+  target_sources(check_guard45_reopen PRIVATE ${AF}/guard45_test/reopen.c ${NOISE}/detail.c)
+else()
+  message(STATUS "Skipping guard45 tests (requires POSIX, 64-bit pointers and __typeof__)")
+endif()
+
 foreach(test IN ITEMS check_menu_stream check_menu_stream_guard)
   iq4_check(${test}
     ${AF}/menu44_stream/stream.c ${AF}/menu43_ingress/ingress.c

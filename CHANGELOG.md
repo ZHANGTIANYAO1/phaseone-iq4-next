@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 · Single-frame tile guard
+
+- [单帧测试](docs/GUARD45.md)检查图块重复、缺失、撤权与偏好保存失败后的重开。
+- [Synthetic tests](docs/GUARD45.md#english) cover incomplete frames, duplicate tiles, revocation and reopening after a failed save.
+
 ## 2026-12-13 · Optional menu service
 
 - [菜单服务查询](docs/MENU_UI45.md)在主机模拟旧服务和不完整回调表，核对失败后指针清零。
