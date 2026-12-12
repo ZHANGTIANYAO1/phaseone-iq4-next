@@ -27,6 +27,17 @@ endfunction()
 iq4_check(check_eye ${AF}/eye_pick.c)
 
 set(MENU_INPUT ${AF}/menu_release_order)
+
+# Each host fixture links its own UI client with the shared key interpreter.
+set(MENU_TURN ${AF}/menu40_idle)
+iq4_check(check_menu_turn ${MENU_INPUT}/key_turn.c ${MENU_TURN}/client.c)
+target_include_directories(check_menu_turn PRIVATE ${MENU_TURN})
+if(MSVC)
+  target_compile_options(check_menu_turn PRIVATE /UNDEBUG)
+else()
+  target_compile_options(check_menu_turn PRIVATE -UNDEBUG)
+endif()
+
 iq4_check(check_menu_input ${MENU_INPUT}/key_turn.c ${MENU_INPUT}/ui_owner.c ${MENU_INPUT}/idle.c)
 target_include_directories(check_menu_input PRIVATE ${MENU_INPUT})
 if(MSVC)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 · Refresh after release
+
+- Add a [host test](docs/MENU_TURN.md) for matching each press to its release, retrying a busy refresh and rejecting stale input.
+
 ## 2026-12-13 · Menu input and refresh
 
 - Validate release samples against the current press before dispatching the next key.

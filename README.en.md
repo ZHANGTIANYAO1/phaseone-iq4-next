@@ -2,6 +2,8 @@
 
 [Menu input regression](docs/MENU_INPUT.md) covers late releases, Back, long presses and refresh retries in a host fixture.
 
+[Refresh after release](docs/MENU_TURN.md) tests one notification per pending change, callback reentry and idle retries.
+
 The current milestone focuses on the first toggle and the Back key. Existing burst experiments are archived and outside this milestone.
 
 **Phase One IQ4 150MP · XF + LS · X‑Shutter**
