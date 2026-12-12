@@ -3,6 +3,26 @@
 
 typedef struct { uint32_t count[65536]; } histogram;
 
+/* Absolute columns [x,end) of one validated row. Each disjoint
+   65536-bin histogram must have room for the incoming counts. */
+static inline void count58(const uint16_t *restrict row, uint32_t x, uint32_t end,
+                           uint32_t *restrict even, uint32_t *restrict odd){
+    if (x >= end) return;
+    if (x & 1u) ++odd[row[x++]];
+    while (end-x >= 8) {
+        ++even[row[x]];   ++odd[row[x+1]];
+        ++even[row[x+2]]; ++odd[row[x+3]];
+        ++even[row[x+4]]; ++odd[row[x+5]];
+        ++even[row[x+6]]; ++odd[row[x+7]];
+        x += 8;
+    }
+    while (end-x >= 2) {
+        ++even[row[x]]; ++odd[row[x+1]];
+        x += 2;
+    }
+    if (x < end) ++even[row[x]];
+}
+
 static stats57 summarize(const histogram *t, uint32_t black, uint32_t white,
                          uint64_t samples) {
     const int64_t span = white - black;
@@ -73,10 +93,9 @@ int single57(read57 read_band, void *context, uint32_t width, uint32_t height,
             uint32_t left = (r >= y && r < y+h) ? x : width;
             uint32_t right = left == width ? width : left+w;
             histogram *active = all + 2*(r&1), *margin = active+4;
-            uint32_t i = 0;
-            for (; i<left; ++i) margin[i&1].count[line[i]]++;
-            for (; i<right; ++i) active[i&1].count[line[i]]++;
-            for (; i<width; ++i) margin[i&1].count[line[i]]++;
+            count58(line,0,left,margin[0].count,margin[1].count);
+            count58(line,left,right,active[0].count,active[1].count);
+            count58(line,right,width,margin[0].count,margin[1].count);
         }
         row += b.rows;
     }
