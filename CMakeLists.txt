@@ -173,3 +173,7 @@ if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND IQ4_HAS_TYPEOF)
 else()
   message(STATUS "Skipping check_input49 (requires 64-bit pointers and __typeof__)")
 endif()
+
+iq4_check(check_fit50 ${AF}/menu50_fit/fit.c)
+target_include_directories(check_fit50 PRIVATE
+  ${AF}/menu50_fit ${CMAKE_CURRENT_SOURCE_DIR}/tests/synthetic50)
