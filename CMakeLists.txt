@@ -164,3 +164,12 @@ if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND IQ4_HAS_TYPEOF)
 else()
   message(STATUS "Skipping check_route48 (requires 64-bit pointers and __typeof__)")
 endif()
+
+if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND IQ4_HAS_TYPEOF)
+  iq4_check(check_input49
+    ${AF}/menu49/input49.c ${AF}/menu48/route48.c ${AF}/menu48_touch/touch48.c)
+  target_include_directories(check_input49 PRIVATE
+    ${AF}/menu49 ${AF}/menu48 ${AF}/menu_owner_refresh)
+else()
+  message(STATUS "Skipping check_input49 (requires 64-bit pointers and __typeof__)")
+endif()
