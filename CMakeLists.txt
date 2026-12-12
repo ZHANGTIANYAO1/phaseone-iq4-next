@@ -177,3 +177,9 @@ endif()
 iq4_check(check_fit50 ${AF}/menu50_fit/fit.c)
 target_include_directories(check_fit50 PRIVATE
   ${AF}/menu50_fit ${CMAKE_CURRENT_SOURCE_DIR}/tests/synthetic50)
+
+iq4_check(check_filter51)
+add_executable(check_filter51_scalar tests/check_filter51.c)
+target_include_directories(check_filter51_scalar PRIVATE ${AF})
+target_compile_definitions(check_filter51_scalar PRIVATE IQ4AF_FORCE_SCALAR51=1)
+add_test(NAME check_filter51_scalar COMMAND check_filter51_scalar)
