@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 · Buffered menu input
+
+- [连续输入测试](docs/MENU_QUEUE.md)对照旧入口，验证忙后重试、返回键与过期输入处理。
+- [Host stream tests](docs/MENU_QUEUE.md#buffered-input-and-retries) compare legacy dispatch with expiry checks on retries.
+
 ## 2026-12-13 · Menu input admission
 
 - [菜单输入入口](docs/MENU_QUEUE.md)在发布按键前复核来源，测试忙时重试及回调中的松开。

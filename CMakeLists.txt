@@ -28,6 +28,18 @@ iq4_check(check_eye ${AF}/eye_pick.c)
 
 set(MENU_INPUT ${AF}/menu_release_order)
 
+foreach(test IN ITEMS check_menu_stream check_menu_stream_guard)
+  iq4_check(${test}
+    ${AF}/menu44_stream/stream.c ${AF}/menu43_ingress/ingress.c
+    ${AF}/menu43_queue/queue.c ${AF}/menu42_input/input.c
+    ${AF}/menu41_owner/owner.c ${MENU_INPUT}/key_turn.c)
+  if(MSVC)
+    target_compile_options(${test} PRIVATE /UNDEBUG)
+  else()
+    target_compile_options(${test} PRIVATE -UNDEBUG)
+  endif()
+endforeach()
+
 iq4_check(check_menu_ingress
   ${AF}/menu43_ingress/ingress.c ${AF}/menu43_queue/queue.c
   ${AF}/menu42_input/input.c ${AF}/menu41_owner/owner.c ${MENU_INPUT}/key_turn.c)
