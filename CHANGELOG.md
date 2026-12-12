@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 · Menu input admission
+
+- [菜单输入入口](docs/MENU_QUEUE.md)在发布按键前复核来源，测试忙时重试及回调中的松开。
+- The [host input test](docs/MENU_QUEUE.md#english) checks retries, releases during callbacks and stale input after a menu is rebuilt.
+
 ## 2026-12-13 · Menu notification queue
 
 - [菜单通知队列](docs/MENU_QUEUE.md)在主机模型中分开处理按键准入和帧刷新。

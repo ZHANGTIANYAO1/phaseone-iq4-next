@@ -28,6 +28,16 @@ iq4_check(check_eye ${AF}/eye_pick.c)
 
 set(MENU_INPUT ${AF}/menu_release_order)
 
+iq4_check(check_menu_ingress
+  ${AF}/menu43_ingress/ingress.c ${AF}/menu43_queue/queue.c
+  ${AF}/menu42_input/input.c ${AF}/menu41_owner/owner.c ${MENU_INPUT}/key_turn.c)
+target_include_directories(check_menu_ingress PRIVATE ${AF}/menu43_ingress)
+if(MSVC)
+  target_compile_options(check_menu_ingress PRIVATE /UNDEBUG)
+else()
+  target_compile_options(check_menu_ingress PRIVATE -UNDEBUG)
+endif()
+
 iq4_check(check_menu_queue ${AF}/menu43_queue/queue.c)
 target_include_directories(check_menu_queue PRIVATE ${AF}/menu43_queue)
 if(MSVC)
