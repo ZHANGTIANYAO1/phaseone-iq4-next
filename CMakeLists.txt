@@ -28,6 +28,24 @@ iq4_check(check_eye ${AF}/eye_pick.c)
 
 set(MENU_INPUT ${AF}/menu_release_order)
 
+include(CheckCSourceCompiles)
+check_c_source_compiles("
+  int probe(void) { return 0; }
+  int main(void) { __typeof__(&probe) p = probe; return p(); }
+" IQ4_HAS_TYPEOF)
+if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND IQ4_HAS_TYPEOF)
+  iq4_check(check_menu_ui45)
+  target_include_directories(check_menu_ui45 PRIVATE
+    ${AF}/menu44_locale ${AF}/menu_owner_refresh)
+  if(MSVC)
+    target_compile_options(check_menu_ui45 PRIVATE /UNDEBUG)
+  else()
+    target_compile_options(check_menu_ui45 PRIVATE -UNDEBUG)
+  endif()
+else()
+  message(STATUS "Skipping check_menu_ui45 (requires 64-bit pointers and __typeof__)")
+endif()
+
 foreach(test IN ITEMS check_menu_stream check_menu_stream_guard)
   iq4_check(${test}
     ${AF}/menu44_stream/stream.c ${AF}/menu43_ingress/ingress.c

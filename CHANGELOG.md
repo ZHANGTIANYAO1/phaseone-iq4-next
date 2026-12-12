@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 · Optional menu service
+
+- [菜单服务查询](docs/MENU_UI45.md)在主机模拟旧服务和不完整回调表，核对失败后指针清零。
+- The [host query test](docs/MENU_UI45.md#english) checks callback completeness, stale pointers and locale selection.
+
 ## 2026-12-13 · Buffered menu input
 
 - [连续输入测试](docs/MENU_QUEUE.md)对照旧入口，验证忙后重试、返回键与过期输入处理。
