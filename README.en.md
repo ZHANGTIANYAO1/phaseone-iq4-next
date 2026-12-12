@@ -1,5 +1,9 @@
 # IQ4 Next
 
+[Menu input regression](docs/MENU_INPUT.md) covers late releases, Back, long presses and refresh retries in a host fixture.
+
+The current milestone focuses on the first toggle and the Back key. Existing burst experiments are archived and outside this milestone.
+
 **Phase One IQ4 150MP · XF + LS · X‑Shutter**
 
 [中文](README.md) · [Changelog](CHANGELOG.md) · [Validation](docs/VALIDATION.md) · [Licenses](licenses/README.md)

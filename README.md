@@ -1,5 +1,9 @@
 # IQ4 Next
 
+[菜单按键与刷新回归](docs/MENU_INPUT.md)覆盖松开迟到、返回键、长按和刷新重试。仅供主机测试。
+
+本期优先修复首次切换和返回键。已有多帧实验保留归档，本期不研发多帧融合。
+
 **Phase One IQ4 150MP · XF + LS · X‑Shutter**
 
 [English](README.en.md) · [变更记录](CHANGELOG.md) · [测试与证据](docs/VALIDATION.md) · [组件许可](licenses/README.md)

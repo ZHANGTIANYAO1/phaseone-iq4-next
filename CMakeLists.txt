@@ -25,6 +25,15 @@ function(iq4_check name)
 endfunction()
 
 iq4_check(check_eye ${AF}/eye_pick.c)
+
+set(MENU_INPUT ${AF}/menu_release_order)
+iq4_check(check_menu_input ${MENU_INPUT}/key_turn.c ${MENU_INPUT}/ui_owner.c ${MENU_INPUT}/idle.c)
+target_include_directories(check_menu_input PRIVATE ${MENU_INPUT})
+if(MSVC)
+  target_compile_options(check_menu_input PRIVATE /UNDEBUG)
+else()
+  target_compile_options(check_menu_input PRIVATE -UNDEBUG)
+endif()
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${NOISE}/detail.c" AND
    EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${NOISE}/detail.h")
   iq4_check(check_noise ${NOISE}/detail.c)

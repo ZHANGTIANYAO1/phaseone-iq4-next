@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 · Menu input and refresh
+
+- Validate release samples against the current press before dispatching the next key.
+- Exercise delayed input, long presses and reentrant or unavailable refresh callbacks in the [host regression](docs/MENU_INPUT.md).
+- Camera validation and firmware deployment remain pending.
+
 ## 2026-12-12 · First offline source snapshot
 
 - Separated preference submission, background persistence and UI refresh. Added five bilingual rows, save failure handling and capture admission withdrawal.
