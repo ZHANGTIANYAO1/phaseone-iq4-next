@@ -1,0 +1,137 @@
+{
+  "schema": "iq4af.windows.v1",
+  "session_id": "sim-01",
+  "clock_id": "sim-monotonic",
+  "evidence_class": "simulation",
+  "lens_id": "sim-lens",
+  "direction": "near_to_far",
+  "max_age_ns": 20000000,
+  "continuous_motion_log": true,
+  "recorded_from_ns": [0, 0],
+  "recorded_until_ns": [199950000, 200050000],
+  "motion_coverage": [
+    {
+      "start_ns": [0, 0],
+      "end_ns": [199950000, 200050000]
+    }
+  ],
+  "steps": [
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "step_id": "S1",
+      "position_kind": "observed",
+      "position": 35,
+      "move_start_ns": [10950000, 11050000],
+      "settle_kind": "observed_stable",
+      "settled_ns": [19950000, 20050000],
+      "floor_frame": 50
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "step_id": "S2",
+      "position_kind": "observed",
+      "position": 37,
+      "move_start_ns": [44950000, 45050000],
+      "settle_kind": "observed_stable",
+      "settled_ns": [55950000, 56050000],
+      "floor_frame": 51
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "step_id": "S3",
+      "position_kind": "observed",
+      "position": 39,
+      "move_start_ns": [78950000, 79050000],
+      "settle_kind": "observed_stable",
+      "settled_ns": [86950000, 87050000],
+      "floor_frame": 52
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "step_id": "S4",
+      "position_kind": "observed",
+      "position": 42,
+      "move_start_ns": [112950000, 113050000],
+      "settle_kind": "observed_stable",
+      "settled_ns": [122950000, 123050000],
+      "floor_frame": 53
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "step_id": "S5",
+      "position_kind": "observed",
+      "position": 45,
+      "move_start_ns": [146950000, 147050000],
+      "settle_kind": "observed_stable",
+      "settled_ns": [158950000, 159050000],
+      "floor_frame": 54
+    }
+  ],
+  "frames": [
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "frame_id": 50,
+      "timing_kind": "optical_interval",
+      "exposure_start_ns": [950000, 1050000],
+      "exposure_end_ns": [7950000, 8050000],
+      "completed_ns": [9950000, 10050000],
+      "submitted_ns": null
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "frame_id": 51,
+      "timing_kind": "optical_interval",
+      "exposure_start_ns": [22950000, 23050000],
+      "exposure_end_ns": [29950000, 30050000],
+      "completed_ns": [31950000, 32050000],
+      "submitted_ns": [33950000, 34050000]
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "frame_id": 52,
+      "timing_kind": "optical_interval",
+      "exposure_start_ns": [58950000, 59050000],
+      "exposure_end_ns": [65950000, 66050000],
+      "completed_ns": [67950000, 68050000],
+      "submitted_ns": [69950000, 70050000]
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "frame_id": 53,
+      "timing_kind": "optical_interval",
+      "exposure_start_ns": [92950000, 93050000],
+      "exposure_end_ns": [99950000, 100050000],
+      "completed_ns": [101950000, 102050000],
+      "submitted_ns": [103950000, 104050000]
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "frame_id": 54,
+      "timing_kind": "optical_interval",
+      "exposure_start_ns": [124950000, 125050000],
+      "exposure_end_ns": [131950000, 132050000],
+      "completed_ns": [133950000, 134050000],
+      "submitted_ns": [135950000, 136050000]
+    },
+    {
+      "session_id": "sim-01",
+      "clock_id": "sim-monotonic",
+      "frame_id": 55,
+      "timing_kind": "optical_interval",
+      "exposure_start_ns": [162950000, 163050000],
+      "exposure_end_ns": [169950000, 170050000],
+      "completed_ns": [171950000, 172050000],
+      "submitted_ns": [173950000, 174050000]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.16)
+project(iq4_next LANGUAGES C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+include(CTest)
+include(cmake/core.cmake)
+include(cmake/menu.cmake)
+include(cmake/motion.cmake)
+include(cmake/live.cmake)
+include(cmake/upstream.cmake)
+if(NOT BUILD_TESTING)
+  return()
+endif()
+
+set(AF src/iq4-next-af)
+set(NOISE src/iq4-unified/noise)
+function(iq4_check name)
+  add_executable(${name} tests/${name}.c ${ARGN})
+  target_include_directories(${name} PRIVATE ${AF} ${NOISE})
+  if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(${name} PRIVATE -Wall -Wextra -fno-fast-math -ffp-contract=off)
+  endif()
+  add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+iq4_check(check_eye ${AF}/eye_pick.c)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${NOISE}/detail.c" AND
+   EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${NOISE}/detail.h")
+  iq4_check(check_noise ${NOISE}/detail.c)
+endif()
+
+option(IQ4_ENABLE_NEON "Test RAW metering when the target supports AArch64 NEON" ON)
+if(IQ4_ENABLE_NEON)
+  include(CheckCSourceCompiles)
+  check_c_source_compiles("
+    #if !defined(__aarch64__) || !defined(__ARM_NEON)
+    #error AArch64 NEON required
+    #endif
+    #include <arm_neon.h>
+    int main(void) { return vmaxvq_u16(vdupq_n_u16(0)); }
+  " IQ4_HAS_AARCH64_NEON)
+endif()
+if(IQ4_ENABLE_NEON AND IQ4_HAS_AARCH64_NEON)
+  iq4_check(check_meter)
+else()
+  message(STATUS "Skipping RAW meter: AArch64 NEON disabled or unavailable")
+endif()

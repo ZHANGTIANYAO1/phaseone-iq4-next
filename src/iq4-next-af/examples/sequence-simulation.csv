@@ -1,0 +1,10 @@
+sequence_id,frame_id,position,score,valid,direction,trial_id,role,reference_sequence_id,evidence_class,group_id,lens_id,aperture,lux,invalid_reason
+bracket-01,b01,0,6,true,near_to_far,t1,bracket,,simulation,fixture-01,synthetic-80-LS,5.6,100,
+bracket-01,b02,1,9,true,near_to_far,t1,bracket,,simulation,fixture-01,synthetic-80-LS,5.6,100,
+bracket-01,b03,2,10,true,near_to_far,t1,bracket,,simulation,fixture-01,synthetic-80-LS,5.6,100,
+bracket-01,b04,3,9,true,near_to_far,t1,bracket,,simulation,fixture-01,synthetic-80-LS,5.6,100,
+bracket-01,b05,4,6,true,near_to_far,t1,bracket,,simulation,fixture-01,synthetic-80-LS,5.6,100,
+af-01,a01,2,10,true,near_to_far,t1,af,bracket-01,simulation,fixture-01,synthetic-80-LS,5.6,100,
+af-01,a02,3,9,true,near_to_far,t2,af,bracket-01,simulation,fixture-01,synthetic-80-LS,5.6,100,
+af-01,a03,,9.8,true,near_to_far,t3,af,bracket-01,simulation,fixture-01,synthetic-80-LS,5.6,100,
+af-01,a04,2,,false,near_to_far,t4,af,bracket-01,simulation,fixture-01,synthetic-80-LS,5.6,100,low_texture

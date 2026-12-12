@@ -1,0 +1,13 @@
+sequence_id,frame_id,position,direction,trial_id,role,reference_sequence_id,evidence_class,group_id,lens_id,aperture,lux,path
+sweep-NF,nf-01,,near_to_far,pair-01,bracket,,,setup-01,,,,
+sweep-NF,nf-02,,near_to_far,pair-01,bracket,,,setup-01,,,,
+sweep-NF,nf-03,,near_to_far,pair-01,bracket,,,setup-01,,,,
+sweep-NF,nf-04,,near_to_far,pair-01,bracket,,,setup-01,,,,
+sweep-NF,nf-05,,near_to_far,pair-01,bracket,,,setup-01,,,,
+sweep-FN,fn-01,,far_to_near,pair-01,bracket,,,setup-01,,,,
+sweep-FN,fn-02,,far_to_near,pair-01,bracket,,,setup-01,,,,
+sweep-FN,fn-03,,far_to_near,pair-01,bracket,,,setup-01,,,,
+sweep-FN,fn-04,,far_to_near,pair-01,bracket,,,setup-01,,,,
+sweep-FN,fn-05,,far_to_near,pair-01,bracket,,,setup-01,,,,
+test-NF,exposure-001,,near_to_far,try-001,af,sweep-NF,,setup-01,,,,
+test-FN,exposure-002,,far_to_near,try-002,af,sweep-FN,,setup-01,,,,

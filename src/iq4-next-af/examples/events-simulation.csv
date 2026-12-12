@@ -1,0 +1,14 @@
+trial_id,event,timestamp_ns,clock_id,evidence_class,group_id,lens_id,hap_generation,direction,lux,status
+sim-ok-1,half_press,9000000000000000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-ok-1,af_start,9000000000005000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-ok-1,lens_move_start,9000000000006000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-ok-1,lens_move_end,9000000000016000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-ok-1,lens_move_start,9000000000018000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,far,100,ok
+sim-ok-1,lens_move_end,9000000000028000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,far,100,ok
+sim-ok-1,focus_confirm,9000000000040000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,success
+sim-ok-1,release,9000000000050000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-ok-1,exposure_start,9000000000060000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-ok-1,exposure_end,9000000000070000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-ok-1,preview_ready,9000000000090000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-timeout-1,half_press,9100000000000000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,ok
+sim-timeout-1,af_start,9100000000005000000,sim-monotonic,simulation,synthetic-chart-1,sim-80mm-ls,sim-hap,near,100,timeout

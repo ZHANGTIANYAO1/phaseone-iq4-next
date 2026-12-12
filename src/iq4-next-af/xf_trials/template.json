@@ -1,0 +1,25 @@
+{
+  "schema": "iq4af.xf-trial-log.v1",
+  "session_id": "fill-recorded-session-id",
+  "evidence_class": "simulation",
+  "trials": [
+    {
+      "trial_id": "attempt-001",
+      "test_group": null,
+      "hap_generation": null,
+      "lens_id": null,
+      "light_id": null,
+      "lux_milli": null,
+      "direction": null,
+      "af_outcome": "missing",
+      "af_log_complete": false,
+      "half_press": null,
+      "focus_confirmations": [],
+      "capture_confirmation": null,
+      "release": null,
+      "exposure_start": null,
+      "capture_frame_id": null,
+      "image_review_id": null
+    }
+  ]
+}

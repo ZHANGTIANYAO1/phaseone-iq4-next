@@ -1,0 +1,11 @@
+trial_id,event,timestamp_ns,clock_id,evidence_class,group_id,lens_id,hap_generation,direction,lux,status,frame_id
+try-001,half_press,,,,setup-01,,,near_to_far,,,
+try-001,af_start,,,,setup-01,,,near_to_far,,,
+try-001,focus_confirm,,,,setup-01,,,near_to_far,,,
+try-001,release,,,,setup-01,,,near_to_far,,,
+try-001,exposure_start,,,,setup-01,,,near_to_far,,,exposure-001
+try-002,half_press,,,,setup-01,,,far_to_near,,,
+try-002,af_start,,,,setup-01,,,far_to_near,,,
+try-002,focus_confirm,,,,setup-01,,,far_to_near,,,
+try-002,release,,,,setup-01,,,far_to_near,,,
+try-002,exposure_start,,,,setup-01,,,far_to_near,,,exposure-002
