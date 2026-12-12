@@ -1,0 +1,23 @@
+# 菜单通知队列 / Menu notification queue
+
+在同一界面线程上，父菜单与列表可合并重复的刷新请求。每次只交付一项，列表成功后等下一次帧时钟再绘制。回调内收到的新请求保持待办。队列只保存刷新状态，按键和设置写入由宿主管理。
+
+- 每次重建菜单都分配递增的非零票据。关闭期间保留回调对象直到最外层调用返回，丢弃旧票据对应的迟到通知。
+- 新按下须在改变输入源前调用 `q43_admit`。有待办时仅允许明确的返回键，执行回调期间两者都延后。上一次松开和长按计时继续按[按键会话](MENU_SESSION.md)处理。
+- 合成主机测试覆盖同一票据的 256 轮通知，以及 100,000 步独立状态模型对照。结果只适用于单线程主机模型，未测试设备或实际屏幕。
+
+## English
+
+On one UI thread, the queue combines duplicate parent and list refresh requests. Each step delivers at most one item. A successful list update schedules a draw for a frame tick. Requests posted during delivery stay pending. The host owns key events and preference writes.
+
+- Assign a strictly increasing nonzero ticket to each new menu lifetime. Keep callback objects alive through the outermost return and discard late notifications for retired tickets.
+- Call `q43_admit` before publishing a new press. Only an explicit Back press may pass while work is pending. Defer both during callbacks. Continue routing releases and repeat timers through the [input session](MENU_SESSION.md).
+- The synthetic host test checks 256 cycles on one ticket and 100,000 operations against an independent state model. It covers single-thread behavior. Device input and screen rendering remain untested.
+
+## 复跑 / Run
+
+~~~sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target check_menu_queue
+ctest --test-dir build -R '^check_menu_queue$' --output-on-failure
+~~~

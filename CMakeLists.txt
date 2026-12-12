@@ -28,6 +28,14 @@ iq4_check(check_eye ${AF}/eye_pick.c)
 
 set(MENU_INPUT ${AF}/menu_release_order)
 
+iq4_check(check_menu_queue ${AF}/menu43_queue/queue.c)
+target_include_directories(check_menu_queue PRIVATE ${AF}/menu43_queue)
+if(MSVC)
+  target_compile_options(check_menu_queue PRIVATE /UNDEBUG)
+else()
+  target_compile_options(check_menu_queue PRIVATE -UNDEBUG)
+endif()
+
 foreach(test IN ITEMS check_menu_session check_menu_session_identity)
   iq4_check(${test} ${MENU_INPUT}/key_turn.c ${AF}/menu41_owner/owner.c ${AF}/menu42_input/input.c)
   if(MSVC)

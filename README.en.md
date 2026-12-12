@@ -1,5 +1,7 @@
 # IQ4 Next
 
+[Menu notification queue tests](docs/MENU_QUEUE.md#english) cover duplicate refreshes, busy retries and late callbacks after a menu closes.
+
 [Menu session tests](docs/MENU_SESSION.md) cover input changes during callbacks, owner replacement and key handling after network confirmation.
 
 [Menu input regression](docs/MENU_INPUT.md) covers late releases, Back, long presses and refresh retries in a host fixture.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 · Menu notification queue
+
+- [菜单通知队列](docs/MENU_QUEUE.md)在主机模型中分开处理按键准入和帧刷新。
+- Check refresh ordering, reentry and menu lifetime changes in the [host queue test](docs/MENU_QUEUE.md#english).
+
 ## 2026-12-13 · Menu session ownership
 
 - Check the key value just before dispatch and keep UI delivery independent of network acknowledgement.
