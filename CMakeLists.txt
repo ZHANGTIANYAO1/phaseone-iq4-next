@@ -47,7 +47,7 @@ else()
 endif()
 
 if(UNIX AND CMAKE_SIZEOF_VOID_P EQUAL 8 AND IQ4_HAS_TYPEOF)
-  foreach(test IN ITEMS check_guard45 check_guard45_reopen)
+  foreach(test IN ITEMS check_guard45 check_guard45_reopen check_row46)
     add_executable(${test}
       ${AF}/menu45_settings/nr45.c ${AF}/menu45_settings/tile45.c
       src/iq4-menu-dec12/nr_store.c)
@@ -64,8 +64,11 @@ if(UNIX AND CMAKE_SIZEOF_VOID_P EQUAL 8 AND IQ4_HAS_TYPEOF)
   # check.c includes the kernel directly to simulate a mid-tile revocation.
   target_sources(check_guard45 PRIVATE ${AF}/guard45_test/check.c)
   target_sources(check_guard45_reopen PRIVATE ${AF}/guard45_test/reopen.c ${NOISE}/detail.c)
+  target_sources(check_row46 PRIVATE
+    ${AF}/row46_store/row46.c ${AF}/row46_store/test.c ${NOISE}/detail.c)
+  target_include_directories(check_row46 PRIVATE ${AF}/guard45)
 else()
-  message(STATUS "Skipping guard45 tests (requires POSIX, 64-bit pointers and __typeof__)")
+  message(STATUS "Skipping guard45 and row46 tests (requires POSIX, 64-bit pointers and __typeof__)")
 endif()
 
 foreach(test IN ITEMS check_menu_stream check_menu_stream_guard)

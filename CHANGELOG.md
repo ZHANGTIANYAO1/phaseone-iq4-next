@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 · Single-frame preference connector
+
+- [单帧降噪偏好](docs/ROW46.md)的主机测试覆盖关闭保存失败、重试、重入和重开。
+- [Synthetic host tests](docs/ROW46.md#english) cover failed saves during disable, retries, reentry and reopening.
+
 ## 2026-12-13 · Single-frame tile guard
 
 - [单帧测试](docs/GUARD45.md)检查图块重复、缺失、撤权与偏好保存失败后的重开。
