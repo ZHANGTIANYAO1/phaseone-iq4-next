@@ -1,59 +1,85 @@
+<p align="center">
+  <img src="docs/assets/hero.svg" width="100%" alt="IQ4 Next · Phase One IQ4 150MP 独立影像研究">
+</p>
+
+<p align="center">
+  <strong>中文</strong> · <a href="README.en.md">English</a>　|　
+  <a href="#快速开始">快速开始</a> · <a href="docs/VALIDATION.md">实验与验证</a> · <a href="CHANGELOG.md">更新记录</a> · <a href="licenses/README.md">许可</a>
+</p>
+
 # IQ4 Next
 
-[菜单通知队列](docs/MENU_QUEUE.md)的主机测试覆盖刷新合并、忙时重试和菜单关闭后的迟到通知。
+**听到合焦音，眼睛就一定清晰吗？** IQ4 Next 把 XF 机身的合焦信号、镜头位置和照片里的清晰度分开记录，让你逐帧比较。只用电脑就能跑完一次往返对焦实验。
 
-[菜单会话回归](docs/MENU_SESSION.md)覆盖按下回调期间输入改变、错误菜单对象及网络确认后的按键处理。
+本项目围绕 **Phase One IQ4 150MP、XF 和 LS 镜头**，以 6.04 为研究基线，也关注 X‑Shutter。这里提供可复现的离线代码、模拟数据和实验说明。仓库不含可刷写固件。
 
-[菜单按键与刷新回归](docs/MENU_INPUT.md)覆盖松开迟到、返回键、长按和刷新重试。仅供主机测试。
+## 快速开始
 
-[按键释放后的刷新](docs/MENU_TURN.md)验证每次变更最多通知一次，并检查回调重入和空闲重试。
-
-本期优先修复首次切换和返回键。已有多帧实验保留归档，本期不研发多帧融合。
-
-**Phase One IQ4 150MP · XF + LS · X‑Shutter**
-
-[English](README.en.md) · [变更记录](CHANGELOG.md) · [测试与证据](docs/VALIDATION.md) · [组件许可](licenses/README.md)
-
-面向 6.04 分支的离线研发源码。可以在电脑上回放焦点序列、核对 RAW 四相位统计、测试菜单故障恢复，并用模拟数据检查防抖和曝光同步。**本仓库没有可刷写固件，尚未完成后背验收。**
-
-## 从一次对焦开始
-
-安装 Python 3.10 或以上版本和 NumPy，在项目根目录运行。演示不需要相机或照片，每次使用新的输出目录。
+准备好 Git 和 Python 3.10+。在 macOS 或 Linux 终端执行以下命令，无需相机、照片或模型权重。
 
 ```sh
-python3 -m pip install -r requirements.txt
-python3 -B src/iq4-next-af/af.py demo --output build/iq4-next-af/demo01
+git clone https://github.com/ZHANGTIANYAO1/phaseone-iq4-next.git
+cd phaseone-iq4-next
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -B src/iq4-next-af/af.py demo --output build/demo01
+python tools/plot_focus.py build/demo01/analysis/scores.csv build/demo01/focus.svg
 ```
 
-演示生成 18 帧焦点包围和 10 次候选记录，其中 2 次超时。查看 `demo01/analysis/`，可区分机身合焦信号、镜头位置和画面清晰度。模拟数据不能说明真实镜头的命中率。
+打开 `build/demo01/focus.svg`。图中的每个点代表一帧，分数越高，测量区域的细节越清晰。再次运行时，请换用新目录，例如 `build/demo02`。
 
-## 功能与边界
+![模拟往返扫焦。由近至远在位置 5 达到峰值，由远至近在位置 6 达到峰值。](docs/assets/focus.svg)
 
-| 模块 | 源码与验证内容 |
+**如何读图**　绿色实线从近处开始，橙色虚线从远处开始。两次扫焦的峰值分别在位置 **5** 和 **6**。演示特意设置了这个差异，用来说明为什么两个方向需要各自的参考点。
+
+另有 10 次模拟对焦记录，4 次命中、2 次未命中、4 次无法判定。打开 `build/demo01/analysis/report.json` 可查看明细。真实镜头的命中率需要单独测量。
+
+## 从取景到成片
+
+<table>
+<tr>
+<td width="32%" align="center"><img src="docs/assets/toolbar.svg" width="240" alt="RC92 右侧快捷栏中英文设计示意，半按识眼、照片防抖、选眼后半按"></td>
+<td>
+<strong>XF 光学取景与 AFr 重构图</strong>
+<p>后背预选眼睛，摄影师把目标眼放进中央对焦框。XF 负责单次对焦与原厂合焦音。保持半按重新构图后，拍下照片，再从成片复核同一只眼。</p>
+<p>左图是 RC92 的中英菜单设计。第一项进入识眼待命，第三项先选眼再交给 XF。中间的照片防抖有独立开关。</p>
+<strong>实机记录</strong>　RC85 已在后背显示扩展菜单。两次脱机拍摄仍不足以确认焦点落在目标眼，也未证实 AFr 预览框与眼位重合。
+</td>
+</tr>
+</table>
+
+## 你可以研究什么
+
+| 问题 | 代码与数据 |
 |---|---|
-| [XF 自动对焦](src/iq4-next-af/iq4af/) | 固定区域清晰度、往返扫焦、焦点偏移、回位复核、首焦和快门延迟分位数 |
-| [自动选眼](src/iq4-next-af/eye_pick.c) · [取景复核](src/iq4-live/) | 无左右偏好。已有有效像素数时优先选较大者，缺失或同量时比较独立置信度，无法分辨则放弃。可选 RGB 路径复用同一次检测 |
-| [中英菜单](src/iq4-next-af/menu_next/) | USB-C 网络偏好、预览防抖、快门音效、照片防抖和高感降噪。写盘与刷新分离，故障撤销处理许可，深色启动画面保持固定 |
-| [RAW 与曝光](src/iq4-next-af/OFFLINE_DATA.md) | 分相直方图、黑位与温度模型、增益和噪声拟合、受高光与运动约束的模拟 ETTR |
-| [图像处理](src/iq4-unified/noise/) · [多帧融合](src/iq4-next-af/burst/) | 细节降噪、FFT、2–4 帧配准融合、预览变换。实际曝光时钟和镜头运动仍需采集 |
-| [USB-C NCM](src/ffs-ncm/) | 仅检查 NTB16 数据块编解码和偏好。实机枚举、原生 USB 与 iPad 联机待测 |
-| [上游对照](cmake/upstream.cmake) | 可选接入 William76S 7.6.7 源码，在主机检查存储路由、容量、白平衡、变焦、透视、画幅和旋律 |
+| 如何区分合焦、对准目标眼和快门延迟？ | [XF 扫焦与复核](src/iq4-next-af/iq4af/) · [首焦、命中率与重复性](src/iq4-next-af/xf_trials/) · [可选人眼检测](src/iq4-live/README.md) |
+| 高 ISO 下，信号增益和噪声分别变了多少？ | [四相位光子转移曲线](src/iq4-next-af/calibration/photon_transfer.py) · [黑电平、温度与增益](src/iq4-next-af/calibration/) · [ETTR 曝光](src/iq4-next-af/ettr/) |
+| 能否只统计曝光期间的手抖，排除重构图？ | [光学时窗与陀螺仪时钟](src/exposure-timing/) · [同步实验](src/iq4-next-af/optical_sync/) · [预览防抖](src/iq4-liveview-eis/) |
+| 切换中英菜单、退出再进入时，设置能正确保存吗？ | [菜单会话](docs/MENU_SESSION.md) · [按键处理](docs/MENU_INPUT.md) · [刷新队列](docs/MENU_QUEUE.md) |
+| 大容量卡的首次查询慢在哪里？ | [FAT32 表范围](src/storage/) · [性能记录解析](src/telemetry/) · [USB-C NCM 编解码](src/ffs-ncm/) |
 
-## 编译与测试
+## 一次 2 TB 容量查询实验
 
-使用 64 位 POSIX 环境、C11 编译器、pthread、CMake 3.16+ 和 Python。已在 macOS ARM64 运行。按上述步骤安装 NumPy 后执行以下命令。
+![ARM 单次模拟查询。原始方案 6037.6 毫秒，RC91 为 4619.5 毫秒，RC92 为 3328.0 毫秒。](docs/assets/storage.svg)
+
+三次查询得到相同的可用空间。RC92 把分散的读取合并为较少的请求，总读取量几乎不变。每种方案只在 QEMU 里跑了一次，真实卡上的首拍时间和能耗仍待测量。[查看原始计数](docs/storage-qemu.csv) · [实验条件与证据范围](docs/VALIDATION.md)
+
+## 构建与测试
+
+激活上面的虚拟环境，另备 CMake 3.16+ 和 C11 编译器。在 64 位 POSIX 环境中执行。
 
 ```sh
+python -B tools/test.py
 cmake -S . -B build/host -DCMAKE_BUILD_TYPE=Release -DIQ4_NEXT_MENU_TESTS=ON
 cmake --build build/host --parallel
 (cd build/host && ctest --output-on-failure)
-python3 -B tools/test.py
 ```
 
-AArch64 可另加 `-DIQ4_USE_ASM=ON`。可选的[人眼复核](src/iq4-live/README.md)和[上游对照](third_party/README.md)使用本地输入，构建过程不自动下载。查看[离线数据说明](src/iq4-next-af/OFFLINE_DATA.md)获取标定、流水线和 XF 模拟命令。
+本次在 macOS ARM64 上通过了 **237 项 Python 测试和 33 项 CTest**。AArch64 可选 `-DIQ4_USE_ASM=ON`。[更多离线实验](src/iq4-next-af/OFFLINE_DATA.md) · [可选外部依赖](third_party/README.md)
 
-## 项目状态
+## 参与和许可
 
-[William76S 的扩展项目](https://github.com/William76S/phaseone-iq4-firmware-extension)是功能对照。其 7.6.7 源码基于 6.03.21，本项目以 6.04 为研发目标。当前尚未完成原厂 LinuxApp 绑定、全部功能移植、App33 闪退的实机回归或升级恢复验证。
+欢迎通过 [Issues](https://github.com/ZHANGTIANYAO1/phaseone-iq4-next/issues) 提交可复现的问题。请写明系统、代码版本、命令、预期和实际结果。优先附合成样本，避免上传人像、序列号、原片和厂商固件。
 
-本仓库只收录可分享的研究源码、说明和合成测试。原厂固件、设备读回、原片、校准记录、模型权重和私人日志留在仓库之外。
+本项目独立于 Phase One。感谢 [William76S 的 IQ4 扩展](https://github.com/William76S/phaseone-iq4-firmware-extension)提供功能对照。各组件保留各自的许可，详见[许可说明](licenses/README.md)。

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 400" width="1152" height="400" role="img" aria-labelledby="title">
+<title id="title">Simulated XF focus scores by lens position, two reference sweeps</title>
+<rect width="1152" height="400" rx="20" fill="#0d1c2c"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#c2d5df">
+<text x="42" y="53" fill="#fafaf9" font-size="28" font-weight="bold">Focus score</text>
+<text x="246" y="52" fill="#a6bdce" letter-spacing="2" font-size="17">SIMULATION</text>
+<text x="697" y="52">Near to far</text><text x="949" y="52">Far to near</text>
+<path stroke="#304455" d="M100 310.0 H1094"/>
+<text x="80" y="317.0" text-anchor="end">0</text>
+<path stroke="#304455" d="M100 240.0 H1094"/>
+<text x="80" y="247.0" text-anchor="end">10k</text>
+<path stroke="#304455" d="M100 170.0 H1094"/>
+<text x="80" y="177.0" text-anchor="end">20k</text>
+<path stroke="#304455" d="M100 100.0 H1094"/>
+<text x="80" y="107.0" text-anchor="end">30k</text>
+<text x="111" y="344" text-anchor="middle">1</text>
+<text x="219" y="344" text-anchor="middle">2</text>
+<text x="327" y="344" text-anchor="middle">3</text>
+<text x="435" y="344" text-anchor="middle">4</text>
+<text x="543" y="344" text-anchor="middle">5</text>
+<text x="651" y="344" text-anchor="middle">6</text>
+<text x="759" y="344" text-anchor="middle">7</text>
+<text x="867" y="344" text-anchor="middle">8</text>
+<text x="975" y="344" text-anchor="middle">9</text>
+<text x="1083" y="344" text-anchor="middle">10</text>
+<text x="596" y="382" text-anchor="middle" fill="#9cb7cc">Lens position</text>
+<g stroke="#60e4cf" stroke-width="4" fill="#0d1c2c">
+<polyline fill="none" points="111,293.96 219,279.61 327,246.52 435,188.47 543,129.44 651,188.48 759,246.53 867,279.58 975,293.94"/>
+<path d="M621 45h58"/>
+<circle cx="111" cy="293.96" r="6.5"/>
+<circle cx="219" cy="279.61" r="6.5"/>
+<circle cx="327" cy="246.52" r="6.5"/>
+<circle cx="435" cy="188.47" r="6.5"/>
+<circle cx="543" cy="129.44" r="6.5"/>
+<circle cx="651" cy="188.48" r="6.5"/>
+<circle cx="759" cy="246.53" r="6.5"/>
+<circle cx="867" cy="279.58" r="6.5"/>
+<circle cx="975" cy="293.94" r="6.5"/>
+<circle cx="650" cy="45" r="6.5"/>
+</g>
+<g stroke="#ffb286" stroke-width="4" fill="#0d1c2c">
+<polyline fill="none" points="219,293.98 327,279.59 435,246.51 543,188.47 651,129.46 759,188.43 867,246.49 975,279.6 1083,293.97" stroke-dasharray="11 7"/>
+<path d="M873 45h58" stroke-dasharray="11 7"/>
+<path d="M219 285.98l8 8 -8 8 -8 -8Z"/>
+<path d="M327 271.59l8 8 -8 8 -8 -8Z"/>
+<path d="M435 238.51l8 8 -8 8 -8 -8Z"/>
+<path d="M543 180.47l8 8 -8 8 -8 -8Z"/>
+<path d="M651 121.46000000000001l8 8 -8 8 -8 -8Z"/>
+<path d="M759 180.43l8 8 -8 8 -8 -8Z"/>
+<path d="M867 238.49l8 8 -8 8 -8 -8Z"/>
+<path d="M975 271.6l8 8 -8 8 -8 -8Z"/>
+<path d="M1083 285.97l8 8 -8 8 -8 -8Z"/>
+<path d="M902 37l8 8 -8 8 -8 -8Z"/>
+</g>
+</g></svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="title">
+<title id="title">IQ4 Next • Independent imaging research for the Phase One IQ4 150MP</title>
+<defs>
+  <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#0a1320"/><stop offset="1" stop-color="#102431"/></linearGradient>
+  <radialGradient id="aura"><stop stop-color="#21cfc7" stop-opacity=".45"/><stop offset="1" stop-color="#14768b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="body" x2=".08" y2="1"><stop stop-color="#384d5d"/><stop offset=".14" stop-color="#1d2b38"/><stop offset=".68" stop-color="#0e1924"/><stop offset="1" stop-color="#060e17"/></linearGradient>
+  <linearGradient id="metal" x2=".85" y2="1"><stop stop-color="#688894"/><stop offset=".35" stop-color="#182631"/><stop offset=".7" stop-color="#091520"/><stop offset="1" stop-color="#3a5d68"/></linearGradient>
+  <linearGradient id="blade" x2="1" y2="0"><stop stop-color="#153446"/><stop offset="1" stop-color="#306571"/></linearGradient>
+  <radialGradient id="lens" cx=".46" cy=".38" r=".7"><stop stop-color="#11283b"/><stop offset=".55" stop-color="#06112a"/><stop offset=".82" stop-color="#236c7e"/><stop offset=".97" stop-color="#080f1a"/></radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#78c5c7" opacity=".14"/></pattern>
+  <pattern id="grip" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#9bc4d4" opacity=".15"/></pattern>
+</defs>
+<rect width="1280" height="400" fill="url(#bg)" rx="24"/>
+<ellipse cx="959" cy="200" rx="535" ry="340" fill="url(#aura)"/>
+<path d="M600 0H1248Q1280 0 1280 32V368Q1280 400 1248 400H600Z" fill="url(#grid)"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<path stroke="#68e6d0" stroke-width="4" d="M78 80h43"/>
+<text x="142" y="87" font-size="19" font-weight="600" letter-spacing="4" fill="#abdbdd">IMAGING RESEARCH</text>
+<text x="72" y="201" font-size="114" font-weight="700" letter-spacing="-5" fill="#f7fafc">IQ4<tspan fill="#62e7d6" dx="20">Next</tspan></text>
+<text x="77" y="260" font-size="34" fill="#d6e5ef">Phase One IQ4 150MP</text>
+<g fill="none" stroke="#4c6674" stroke-width="1.5"><rect x="78" y="298" width="131" height="44" rx="9"/><rect x="220" y="298" width="158" height="44" rx="9"/><rect x="389" y="298" width="130" height="44" rx="9"/></g>
+<g text-anchor="middle" font-size="21" font-weight="500" fill="#b9d5dc"><text x="144" y="327">XF + LS</text><text x="299" y="327">X-Shutter</text><text x="454" y="327">FW 6.04</text></g>
+</g>
+<g transform="translate(958 219)">
+<g fill="none" stroke="#79d4cf" opacity=".42">
+<circle r="209" stroke-dasharray="1 7"/><circle r="231" opacity=".47"/>
+<path d="M-336 0H288 M0 -215V194" stroke-dasharray="5 7"/>
+</g>
+<ellipse cx="-15" cy="142" rx="214" ry="19" fill="#040c14" opacity=".65"/>
+<g stroke="#728995" stroke-width="1.5">
+<rect x="-204" y="-134" width="58" height="20" rx="7" fill="url(#metal)"/>
+<rect x="114" y="-128" width="60" height="13" rx="5" fill="url(#metal)"/>
+<rect x="-217" y="-116" width="419" height="240" rx="30" fill="url(#body)"/>
+<path fill="url(#body)" d="M-106 -86L-67 -170Q-64 -178 -52 -178H52Q63 -178 67 -170L106 -86Z"/>
+<path fill="#172735" d="M-68 -160H68L86 -116H-86Z" stroke="#334958"/>
+<rect x="-237" y="-103" width="94" height="237" rx="26" fill="url(#body)"/>
+<rect x="-230" y="-59" width="83" height="185" rx="17" fill="url(#grip)" stroke="#152635"/>
+</g>
+<circle cx="-189" cy="-77" r="10" fill="#050e17" stroke="#60838f" stroke-width="2"/>
+<circle cx="163" cy="-82" r="5.4" fill="#ffac7b"/>
+<path d="M157 -52h25m-25 6h25m-25 6h25" stroke="#5c7683" stroke-width="2"/>
+<circle r="146" fill="url(#metal)" stroke="#77939d"/>
+<circle r="137" fill="#0b1420" stroke="#030b13" stroke-width="9"/>
+<circle r="129" fill="none" stroke="#415461" stroke-width="10" stroke-dasharray="1.4 3.4"/>
+<circle r="116" fill="url(#metal)" stroke="#67818f"/>
+<circle r="111" fill="#080f17" stroke="#131f2b" stroke-width="3"/>
+<circle r="99" fill="#0e1d2a" stroke="#5c7178" stroke-width="1.8"/>
+<circle r="92" fill="url(#lens)" stroke="#050d16" stroke-width="4"/>
+<g opacity=".82" stroke="#091928" stroke-width="1.5">
+<path transform="rotate(0)" d="M-30 -14 L-43 -67 Q-13 -86 19 -72 L3 -28 Z" fill="url(#blade)"/>
+<path transform="rotate(45)" d="M-30 -14 L-43 -67 Q-13 -86 19 -72 L3 -28 Z" fill="url(#blade)"/>
+<path transform="rotate(90)" d="M-30 -14 L-43 -67 Q-13 -86 19 -72 L3 -28 Z" fill="url(#blade)"/>
+<path transform="rotate(135)" d="M-30 -14 L-43 -67 Q-13 -86 19 -72 L3 -28 Z" fill="url(#blade)"/>
+<path transform="rotate(180)" d="M-30 -14 L-43 -67 Q-13 -86 19 -72 L3 -28 Z" fill="url(#blade)"/>
+<path transform="rotate(225)" d="M-30 -14 L-43 -67 Q-13 -86 19 -72 L3 -28 Z" fill="url(#blade)"/>
+<path transform="rotate(270)" d="M-30 -14 L-43 -67 Q-13 -86 19 -72 L3 -28 Z" fill="url(#blade)"/>
+<path transform="rotate(315)" d="M-30 -14 L-43 -67 Q-13 -86 19 -72 L3 -28 Z" fill="url(#blade)"/>
+</g>
+<circle r="35" fill="#020b1b" stroke="#112d3b" stroke-width="6"/>
+<path d="M-69 -28 A76 76 0 0 1 14 -75" fill="none" stroke="#9dfbf2" stroke-opacity=".72" stroke-width="4" stroke-linecap="round"/>
+<path d="M36 67 A77 77 0 0 0 71 25" fill="none" stroke="#72b0d5" stroke-width="3"/>
+<ellipse cx="-23" cy="-36" rx="11" ry="7" fill="#cbffff" opacity=".44" transform="rotate(-26)"/>
+<g stroke="#c4eeed" opacity=".45" stroke-width="1.6" fill="none">
+<path transform="rotate(0)" d="M0 -161v9"/>
+<path transform="rotate(7.5)" d="M0 -161v4"/>
+<path transform="rotate(15)" d="M0 -161v4"/>
+<path transform="rotate(22.5)" d="M0 -161v9"/>
+<path transform="rotate(30)" d="M0 -161v4"/>
+<path transform="rotate(37.5)" d="M0 -161v4"/>
+<path transform="rotate(45)" d="M0 -161v9"/>
+<path transform="rotate(52.5)" d="M0 -161v4"/>
+<path transform="rotate(60)" d="M0 -161v4"/>
+<path transform="rotate(67.5)" d="M0 -161v9"/>
+<path transform="rotate(75)" d="M0 -161v4"/>
+<path transform="rotate(82.5)" d="M0 -161v4"/>
+<path transform="rotate(90)" d="M0 -161v9"/>
+<path transform="rotate(97.5)" d="M0 -161v4"/>
+<path transform="rotate(105)" d="M0 -161v4"/>
+<path transform="rotate(112.5)" d="M0 -161v9"/>
+<path transform="rotate(120)" d="M0 -161v4"/>
+<path transform="rotate(127.5)" d="M0 -161v4"/>
+<path transform="rotate(135)" d="M0 -161v9"/>
+<path transform="rotate(142.5)" d="M0 -161v4"/>
+<path transform="rotate(150)" d="M0 -161v4"/>
+<path transform="rotate(157.5)" d="M0 -161v9"/>
+<path transform="rotate(165)" d="M0 -161v4"/>
+<path transform="rotate(172.5)" d="M0 -161v4"/>
+<path transform="rotate(180)" d="M0 -161v9"/>
+<path transform="rotate(187.5)" d="M0 -161v4"/>
+<path transform="rotate(195)" d="M0 -161v4"/>
+<path transform="rotate(202.5)" d="M0 -161v9"/>
+<path transform="rotate(210)" d="M0 -161v4"/>
+<path transform="rotate(217.5)" d="M0 -161v4"/>
+<path transform="rotate(225)" d="M0 -161v9"/>
+<path transform="rotate(232.5)" d="M0 -161v4"/>
+<path transform="rotate(240)" d="M0 -161v4"/>
+<path transform="rotate(247.5)" d="M0 -161v9"/>
+<path transform="rotate(255)" d="M0 -161v4"/>
+<path transform="rotate(262.5)" d="M0 -161v4"/>
+<path transform="rotate(270)" d="M0 -161v9"/>
+<path transform="rotate(277.5)" d="M0 -161v4"/>
+<path transform="rotate(285)" d="M0 -161v4"/>
+<path transform="rotate(292.5)" d="M0 -161v9"/>
+<path transform="rotate(300)" d="M0 -161v4"/>
+<path transform="rotate(307.5)" d="M0 -161v4"/>
+<path transform="rotate(315)" d="M0 -161v9"/>
+<path transform="rotate(322.5)" d="M0 -161v4"/>
+<path transform="rotate(330)" d="M0 -161v4"/>
+<path transform="rotate(337.5)" d="M0 -161v9"/>
+<path transform="rotate(345)" d="M0 -161v4"/>
+<path transform="rotate(352.5)" d="M0 -161v4"/>
+</g>
+<g stroke="#68e6d0" stroke-width="4.5" fill="none"><path d="M-276 -115v-32h32M-276 109v32h32M250 -115v-32h-32M250 109v32h-32"/></g>
+</g>
+</svg>

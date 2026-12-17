@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 · Offline experiments and bilingual guides
+
+- 增加可复现的 [XF 对焦图](README.md#快速开始)、四相位增益估计、曝光时序检查、FAT32 表范围计算和模拟性能日志解析。
+- Add a [reproducible focus plot](README.en.md#quick-start), paired-frame gain estimator, exposure timing checks, FAT32 range calculator and offline trace reader.
+- [实验与验证 / Experiment notes](docs/VALIDATION.md) separate host checks, QEMU measurements and hardware observations.
+
 ## 2026-12-13 · Single-frame preference connector
 
 - [单帧降噪偏好](docs/ROW46.md)的主机测试覆盖关闭保存失败、重试、重入和重开。

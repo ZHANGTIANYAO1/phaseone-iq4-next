@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 320" width="1152" height="320" role="img" aria-labelledby="title desc">
+<title id="title">Capacity query on a simulated 2 TB volume</title>
+<desc id="desc">One QEMU run per variant. Stock 6037.580 ms, RC91 4619.520 ms, RC92 3328.032 ms. No physical card.</desc>
+<rect width="1152" height="320" rx="20" fill="#0d1c2c"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-size="24" fill="#d0e1ea">
+<text x="44" y="54" font-size="29" fill="#f7fafc" font-weight="bold">Capacity query · 2 TB</text>
+<text x="1105" y="52" text-anchor="end" font-size="19" fill="#a6bdce" letter-spacing="2">QEMU / ONE RUN EACH</text>
+<path stroke="#324a58" d="M157 84v188M397 84v188M637 84v188M877 84v188"/>
+<g font-size="20" fill="#a6bdce" text-anchor="middle">
+<text x="157" y="298">0</text><text x="397" y="298">2 s</text><text x="637" y="298">4 s</text><text x="877" y="298">6 s</text>
+</g>
+<text x="44" y="124">Stock</text>
+<rect x="157" y="97" width="724.51" height="36" fill="#8198b2" rx="6"/>
+<text x="906" y="124">6,037.6 ms</text>
+<text x="44" y="187">RC91</text>
+<rect x="157" y="160" width="554.34" height="36" fill="#8ac5fa" rx="6"/>
+<text x="736" y="187">4,619.5 ms</text>
+<text x="44" y="250">RC92</text>
+<rect x="157" y="223" width="399.36" height="36" fill="#60e4cf" rx="6"/>
+<text x="581" y="250" fill="#60e4cf" font-weight="bold">3,328.0 ms</text>
+</g></svg>
